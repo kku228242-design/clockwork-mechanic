@@ -1644,6 +1644,7 @@ func _slot_btn(i: int, x: Dictionary, big: bool) -> Button:
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.add_theme_font_override("font", D.SERIF_B if v != "" else D.SERIF)
 	b.add_theme_font_size_override("font_size", 26 if big else 19)
+	b.add_theme_constant_override("outline_size", 0)
 	var selc: bool = PZB.sel == i
 	var sb := UI.flat(Color(0.79, 0.6, 0.29, 0.18 if v != "" else (0.3 if selc else 0.08)), Color(0, 0, 0, 0), 3, 0, 6)
 	sb.border_width_bottom = 2
@@ -1800,6 +1801,7 @@ func _board_clues() -> void:
 					b.text = w
 					b.add_theme_font_override("font", D.SANS)
 					b.add_theme_font_size_override("font_size", 12)
+					b.add_theme_constant_override("outline_size", 0)
 					var sb := UI.flat(Color(0.95, 0.79, 0.51, 0.08), Color(0.95, 0.79, 0.51, 0.45), 12, 1, 3)
 					sb.content_margin_left = 9; sb.content_margin_right = 9
 					for st in ["normal", "hover", "pressed", "disabled", "focus"]: b.add_theme_stylebox_override(st, sb)
