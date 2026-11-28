@@ -449,7 +449,7 @@ func show_title() -> void:
 	else:
 		row.add_child(UI.button("이야기 시작", _new_game))
 	row.add_child(UI.button("소리 켬" if Sfx.on else "소리 끔", func(): Sfx.toggle(); show_title(), "Ghost"))
-	title_meta.text = "직업 2 · 엔딩 4 · 루트당 약 15분 · 발견한 엔딩 %d / 4 · 진행은 자동 저장돼요" % record.endings.size()
+	title_meta.text = "직업 2 · 엔딩 4 · 루트당 약 5~10분 · 발견한 엔딩 %d / 4 · 진행은 자동 저장돼요" % record.endings.size()
 	await get_tree().process_frame
 	if row.get_child_count() > 0: (row.get_child(0) as Button).grab_focus()
 
